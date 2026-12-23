@@ -1336,6 +1336,7 @@ function renderSheet() {
   root.innerHTML = `<div class="scrim" data-act="close"></div><div class="sheet ${cls}" style="${style}" role="dialog" aria-modal="true"><div class="grab"></div>${body}</div>`;
 }
 
+const APP_VERSION = 9;
 /* ================= notifications ================= */
 const VAPID_PUBLIC = 'BExC9VW0uPg4TSrNsz7H6JLZD04CKRDtYQ4-L5AyPwmsqNlpv_JV6gnQVAhB8McGC9vFgKKXa0uLkd8njJ0Ebqc';
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -1517,7 +1518,7 @@ function settingsHTML() {
   </div>
   <div class="set-sec">
     <span class="lbl">Backup</span>
-    <p class="note">A backup file is your safety net. ${esc(lastBackupLabel().text)}.</p>
+    <p class="note">A backup file is your safety net. ${esc(lastBackupLabel().text)}. App version ${APP_VERSION}.</p>
     <div class="row-btns"><button class="btn" data-act="backup">Back up</button><button class="btn" data-act="restore">Restore</button></div>
   </div>`;
 }
@@ -1965,7 +1966,11 @@ window.addEventListener('resize', fitWeekday);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWeekday);
 setInterval(() => { $('#greet').textContent = greeting(); }, 60000);
 if ('serviceWorker' in navigator && window.isSecureContext) {
-  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {}); });
+  // a newer version just took over: reload once so it shows straight away
+  let reloaded = false;
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!reloaded) { reloaded = true; location.reload(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') navigator.serviceWorker.getRegistration().then((r) => r && r.update()).catch(() => {}); });
 }
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 initSync();
