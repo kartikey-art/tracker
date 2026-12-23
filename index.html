@@ -206,6 +206,45 @@ form:has(input:not(:placeholder-shown)) .plus { background: var(--lc, var(--ink)
 .goal-add input { flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; font: inherit; color: var(--ink); outline: none; }
 .lane.carried { margin-bottom: 14px; border-style: dashed; }
 .week-empty { color: var(--ink2); font-size: 15px; margin: 18px 2px; }
+.jtop { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 20px 0 14px; }
+.jseg button span { font: 500 11px var(--f-mono); color: var(--ink3); margin-left: 6px; }
+.jadd [data-jadd] { flex: 1; min-width: 0; height: 40px; border: 0; background: transparent; font: inherit; color: var(--ink); outline: none; }
+.jadd { padding-left: 16px; }
+.jlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.jitem { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); padding: 14px 16px; }
+.jrank { width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--line); background: var(--canvas2); font: 600 14px var(--f-mono); color: var(--ink); padding: 0; }
+.jlist.ranked .jitem:nth-child(-n+3) .jrank { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+.jbody { min-width: 0; padding-top: 5px; }
+.jtext { margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.jnote { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--ink2); white-space: pre-wrap; }
+.jacts { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.jacts button { height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 600; color: var(--ink2); }
+.jacts button.sq { width: 32px; padding: 0; display: grid; place-items: center; }
+.jacts button:disabled { opacity: .35; cursor: default; }
+.jacts .danger:hover { color: var(--err); }
+.jacts .confirm { color: #fff; background: var(--err); border-color: var(--err); }
+.prigrid.rank5 { grid-template-columns: repeat(5, 1fr); }
+.jta { height: auto; padding: 10px 12px; line-height: 1.45; resize: vertical; font: inherit; }
+.jsave { margin-top: 14px; height: 44px; }
+.jread-h { display: flex; justify-content: space-between; align-items: center; color: var(--ink3); }
+.jread-text { font-family: var(--f-serif); font-style: italic; line-height: 1.28; margin: 18px 0 10px; min-height: 26vh; cursor: pointer; white-space: pre-wrap; overflow-wrap: anywhere; }
+.jread-note { color: var(--ink2); font-size: 15px; line-height: 1.45; margin: 0 0 6px; }
+.jread-nav { display: flex; gap: 8px; margin-top: 18px; }
+.jread-nav .btn { flex: 1; height: 46px; }
+@media (hover: hover) and (pointer: fine) {
+  .jitem { position: relative; }
+  .jitem .jacts { position: absolute; right: 12px; top: 10px; margin: 0; padding: 0 0 0 10px; background: var(--card); opacity: 0; pointer-events: none; transition: opacity .12s; }
+  .jitem:hover .jacts, .jitem:focus-within .jacts { opacity: 1; pointer-events: auto; }
+}
+.jtop, .jadd, .jlist, #main .week-empty { max-width: 860px; }
+@media (hover: none), (pointer: coarse) {
+  .jitem .jacts { display: none; }
+  .jitem.open .jacts { display: flex; }
+  .jitem.open { background: var(--canvas2); }
+  .jacts button { height: 40px; padding: 0 12px; }
+  .jacts button.sq { width: 40px; }
+  .jadd [data-jadd], .jta { font-size: 16px; }
+}
 .oi.done > .row .check { background: var(--lc); border-color: var(--lc); color: #fff; }
 .oi.done > .row .text { text-decoration: line-through; color: var(--ink3); }
 .oi.done .pri { opacity: .45; }
@@ -275,6 +314,11 @@ form:has(input:not(:placeholder-shown)) .plus { background: var(--lc, var(--ink)
 .btn.plain { border-color: transparent; background: transparent; color: var(--ink2); }
 .linkbtn { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .row-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+.push-row { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; }
+.push-lbl { flex: 1; min-width: 0; font-weight: 600; font-size: 14px; line-height: 1.2; }
+.push-lbl small { display: block; font-weight: 500; font-size: 12px; color: var(--ink3); margin-top: 2px; }
+.push-time { width: 148px; flex: none; height: 38px; font-family: var(--f-body); font-size: 15px; padding: 0 10px; }
+.push-time:disabled { opacity: .45; }
 
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); background: var(--ink); color: var(--canvas); padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 60; max-width: 90vw; text-align: center; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -325,13 +369,17 @@ form:has(input:not(:placeholder-shown)) .plus { background: var(--lc, var(--ink)
   .rail .datein { flex: 1; }
   .rail .today { flex: none; }
   .bottombar {
-    display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    display: flex; gap: 4px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px));
     background: color-mix(in srgb, var(--card) 88%, transparent);
     -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     border-top: 1px solid var(--line);
   }
-  .bottombar button { flex: 1; height: 48px; border-radius: 13px; border: 0; background: transparent; font-weight: 600; font-size: 14px; color: var(--ink2); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+  .bottombar button { flex: 1; min-width: 0; height: 54px; border-radius: 13px; border: 0; background: transparent; font-weight: 600; font-size: 11.5px; color: var(--ink2); display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; position: relative; }
+  .bottombar button svg { width: 18px; height: 18px; }
+  .bottombar .badge { position: absolute; top: 5px; left: calc(50% + 7px); padding: 2px 5px; font-size: 10px; }
+  .jitem:not(.open) .jtext { display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .jitem { padding: 12px 14px; column-gap: 12px; }
   .bottombar button[aria-selected="true"] { background: var(--ink); color: var(--canvas); }
   .bottombar .badge { background: var(--canvas); color: var(--ink); }
   .bottombar button:not([aria-selected="true"]) .badge { background: var(--ink); color: var(--canvas); }
@@ -390,7 +438,7 @@ const DEFAULT_LANES = [
 const DEFAULT_NAME = 'Kartikey';
 const CATS = {
   today: { label: 'Complete by today', short: 'Today', color: '#E5484D' },
-  week: { label: 'Complete this week', short: 'This week', color: '#7C5CE6' }
+  month: { label: 'Complete this month', short: 'This month', color: '#7C5CE6' }
 };
 const LS = 'dtt:';
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -413,6 +461,7 @@ const I = {
   gear: '<path d="M2 4.5h7M12.5 4.5H14M2 11.5h1.5M7 11.5h7"/><circle cx="10.75" cy="4.5" r="1.75"/><circle cx="5.25" cy="11.5" r="1.75"/>',
   board: '<rect x="2" y="2.5" width="5" height="11" rx="1.5"/><rect x="9" y="2.5" width="5" height="7" rx="1.5"/>',
   list: '<path d="M6 4h8M6 8h8M6 12h8M2.5 4h.01M2.5 8h.01M2.5 12h.01"/>',
+  book: '<path d="M2.5 3.5h4A1.5 1.5 0 018 5v8.5a1.5 1.5 0 00-1.5-1.5h-4zM13.5 3.5h-4A1.5 1.5 0 008 5v8.5a1.5 1.5 0 011.5-1.5h4z"/>',
   target: '<circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="2.5"/><path d="M8 8h.01"/>',
   plus: '<path d="M8 3v10M3 8h10"/>'
 };
@@ -446,6 +495,10 @@ function heroDate(s) {
   return `${d.getDate()}<sup>${ordSuffix(d.getDate())}</sup> ${month}, ${wd}`;
 }
 const weekStart = (s) => { const d = parseD(s); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return dstr(d); };
+const monthStart = (s) => s.slice(0, 8) + '01';
+const monthEnd = (ms) => { const d = parseD(ms); return dstr(new Date(d.getFullYear(), d.getMonth() + 1, 0)); };
+const addMonths = (ms, n) => { const d = parseD(ms); return dstr(new Date(d.getFullYear(), d.getMonth() + n, 1)); };
+const monthName = (ms) => parseD(ms).toLocaleDateString('en-GB', { month: 'long' });
 function weekRange(ws) {
   const a = parseD(ws), b = parseD(addDays(ws, 6));
   const m = (d) => d.toLocaleDateString('en-US', { month: 'short' });
@@ -473,7 +526,16 @@ function normSub(s) {
 function normTask(t) {
   if (!t || typeof t !== 'object') return null;
   const text = normText(t.text); if (!text) return null;
-  return { id: normId(t.id), text, done: !!t.done, pri: normPri(t.pri), cat: normCat(t.cat), subs: Array.isArray(t.subs) ? t.subs.map(normSub).filter(Boolean) : [] };
+  return { id: normId(t.id), text, done: !!t.done, pri: normPri(t.pri), cat: t.cat === 'week' ? 'month' : normCat(t.cat), subs: Array.isArray(t.subs) ? t.subs.map(normSub).filter(Boolean) : [] };
+}
+function normJEntry(e) {
+  if (!e || typeof e !== 'object') return null;
+  const text = normText(e.text); if (!text) return null;
+  return { id: normId(e.id), text: text.slice(0, 3000), note: normText(e.note).slice(0, 2000) };
+}
+function normJournal(j) {
+  const arr = (a) => (Array.isArray(a) ? a.map(normJEntry).filter(Boolean) : []);
+  return j && typeof j === 'object' ? { anchors: arr(j.anchors), work: arr(j.work) } : { anchors: [], work: [] };
 }
 function normDay(d) {
   const out = { lanes: {}, u: 0 };
@@ -503,11 +565,13 @@ const isEmptyDay = (day) => !day || !Object.values(day.lanes || {}).some((a) => 
 
 /* ================= state ================= */
 const S = {
-  view: 'board', date: todayStr(), week: null, goalLane: null, name: DEFAULT_NAME, lanes: DEFAULT_LANES.map((l) => ({ ...l })),
+  view: 'board', date: todayStr(), month: null, goalLane: null,
+  journal: { anchors: [], work: [] }, jtab: 'anchors', jconfirm: null, name: DEFAULT_NAME, lanes: DEFAULT_LANES.map((l) => ({ ...l })),
   days: {}, openSubs: new Set(), openActions: null, editing: null, drafts: {}, sheet: null,
   status: 'saved', sync: 'off', email: null,
   dirty: new Set(), profileDirty: false, profileU: 0,
-  theme: 'light', lastP: null, animateHero: true, pendingFocus: null
+  theme: 'light', lastP: null, animateHero: true, pendingFocus: null,
+  push: { state: 'checking', night: '23:30', morning: '09:30', evening: '19:30', endpoint: null, busy: false }
 };
 let rendering = false;
 
@@ -521,7 +585,7 @@ function cacheDay(d) {
 }
 function cacheProfile() {
   if (!lsOK) return;
-  try { localStorage.setItem(LS + 'profile', JSON.stringify({ name: S.name, lanes: S.lanes, u: S.profileU })); } catch (e) {}
+  try { localStorage.setItem(LS + 'profile', JSON.stringify({ name: S.name, lanes: S.lanes, journal: S.journal, u: S.profileU })); } catch (e) {}
 }
 function rewriteCache() {
   if (!lsOK) return;
@@ -535,7 +599,7 @@ function loadLocal() {
   if (!lsOK) return;
   try {
     const p = JSON.parse(localStorage.getItem(LS + 'profile') || 'null');
-    if (p) { S.lanes = normLanes(p.lanes); S.profileU = Number(p.u) || 0; if (typeof p.name === 'string' && p.name.trim()) S.name = p.name.trim().slice(0, 60); }
+    if (p) { S.lanes = normLanes(p.lanes); S.journal = normJournal(p.journal); S.profileU = Number(p.u) || 0; if (typeof p.name === 'string' && p.name.trim()) S.name = p.name.trim().slice(0, 60); }
     const dz = JSON.parse(localStorage.getItem(LS + 'dirty') || '[]');
     if (Array.isArray(dz)) dz.forEach((d) => { if (DAY_RE.test(d)) S.dirty.add(d); });
     S.profileDirty = localStorage.getItem(LS + 'pdirty') === '1';
@@ -613,7 +677,15 @@ const Sync = {
       }
       if (S.profileDirty) {
         const u = S.profileU || Date.now();
-        const { error } = await withTimeout(sb.from('profiles').upsert({ user_id: uid, name: S.name, lanes: S.lanes, updated_at: new Date(u).toISOString() }, { onConflict: 'user_id' }), 15000);
+        const row = { user_id: uid, name: S.name, lanes: S.lanes, updated_at: new Date(u).toISOString() };
+        if (!S.noJournalCol) row.journal = S.journal;
+        let { error } = await withTimeout(sb.from('profiles').upsert(row, { onConflict: 'user_id' }), 15000);
+        if (error && row.journal && /journal/i.test(error.message || '')) {
+          // database not updated yet: keep syncing everything else
+          S.noJournalCol = true; delete row.journal;
+          toast("Journal is saved on this device only until you run the new SQL in Supabase.");
+          ({ error } = await withTimeout(sb.from('profiles').upsert(row, { onConflict: 'user_id' }), 15000));
+        }
         if (error) throw error;
         if ((S.profileU || u) === u) S.profileDirty = false;
       }
@@ -647,7 +719,7 @@ const Sync = {
       for (const d of Object.keys(S.days)) {
         if (!remote.has(d) && !isEmptyDay(S.days[d]) && !S.dirty.has(d)) { S.days[d].u = S.days[d].u || Date.now(); S.dirty.add(d); }
       }
-      const { data: p, error: pe } = await withTimeout(sb.from('profiles').select('name,lanes,updated_at').maybeSingle(), 15000);
+      const { data: p, error: pe } = await withTimeout(sb.from('profiles').select('*').maybeSingle(), 15000);
       if (pe) throw pe;
       if (p) { if (applyRemoteProfile(p)) changed = true; }
       else { S.profileDirty = true; if (!S.profileU) S.profileU = Date.now(); }
@@ -672,6 +744,7 @@ function applyRemoteProfile(p) {
   const ru = Date.parse(p.updated_at) || 0;
   if (S.profileU && S.profileU >= ru) return false;
   S.lanes = normLanes(p.lanes);
+  if ('journal' in p) S.journal = normJournal(p.journal); else S.noJournalCol = true;
   if (typeof p.name === 'string' && p.name.trim()) S.name = p.name.trim().slice(0, 60);
   S.profileU = ru; S.profileDirty = false; persistDirty();
   cacheProfile(); applyGlows();
@@ -709,7 +782,7 @@ async function initSync() {
     const wasId = session ? session.user.id : null;
     session = sess || null; S.email = sess ? sess.user.email : null;
     setTimeout(() => {
-      if (session && session.user.id !== wasId) { subscribe(); Sync.pull(); }
+      if (session && session.user.id !== wasId) { subscribe(); Sync.pull(); checkPush(); }
       if (!session && channel) { sb.removeChannel(channel); channel = null; }
       if (ev === 'INITIAL_SESSION' && !session && !S.sheet) openSheet({ type: 'signin' });
       setSync(); render();
@@ -792,7 +865,7 @@ function render() {
 
   $('#greet').textContent = greeting();
   renderTabs();
-  $('#main').innerHTML = S.view === 'board' ? boardHTML() : S.view === 'week' ? weekHTML() : openHTML();
+  $('#main').innerHTML = S.view === 'board' ? boardHTML() : S.view === 'month' ? monthHTML() : S.view === 'journal' ? journalHTML() : openHTML();
   renderFoot();
   renderSheet();
 
@@ -811,6 +884,7 @@ function render() {
   fitWeekday();
   S.animateHero = false;
   rendering = false;
+  updateBadge();
 }
 function fitWeekday() {
   const h = $('#main .weekday'); if (!h) return;
@@ -819,29 +893,31 @@ function fitWeekday() {
   if (w > avail && avail > 0) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * (avail / w) * 0.98) + 'px';
 }
 
-function weekOpenCount() {
-  const ws = weekStart(todayStr()); const we = addDays(ws, 6);
+function monthOpenCount() {
+  const me = monthEnd(monthStart(todayStr()));
   const ids = new Set(S.lanes.map((l) => l.id)); let n = 0;
   for (const [date, day] of Object.entries(S.days)) {
-    if (date > we) continue;
-    for (const [lane, arr] of Object.entries(day.lanes)) if (ids.has(lane)) n += arr.filter((t) => t.cat === 'week' && !t.done).length;
+    if (date > me) continue;
+    for (const [lane, arr] of Object.entries(day.lanes)) if (ids.has(lane)) n += arr.filter((t) => t.cat === 'month' && !t.done).length;
   }
   return n;
 }
 function renderTabs() {
-  const n = openCount(), w = weekOpenCount(); const b = (v) => (S.view === v ? 'true' : 'false');
+  const n = openCount(), m = monthOpenCount(); const b = (v) => (S.view === v ? 'true' : 'false');
   const badge = (x) => (x ? `<span class="badge">${x}</span>` : '');
   $('#tabs').innerHTML = `
     <div class="tabbtns" role="tablist">
       <button role="tab" aria-selected="${b('board')}" data-act="view" data-v="board">Today's Board</button>
-      <button role="tab" aria-selected="${b('week')}" data-act="view" data-v="week">Weekly Goals${badge(w)}</button>
+      <button role="tab" aria-selected="${b('month')}" data-act="view" data-v="month">Monthly Goals${badge(m)}</button>
+      <button role="tab" aria-selected="${b('journal')}" data-act="view" data-v="journal">Journal</button>
       <button role="tab" aria-selected="${b('open')}" data-act="view" data-v="open">Open Items${badge(n)}</button>
     </div>
     <div class="legend">${Object.values(CATS).map((c) => `<span><i style="background:${c.color}"></i>${c.short}</span>`).join('')}</div>`;
   $('#bottombar').innerHTML = `
-    <button role="tab" aria-selected="${b('board')}" data-act="view" data-v="board">${ic('board')}Board</button>
-    <button role="tab" aria-selected="${b('week')}" data-act="view" data-v="week">${ic('target')}Week${badge(w)}</button>
-    <button role="tab" aria-selected="${b('open')}" data-act="view" data-v="open">${ic('list')}Open${badge(n)}</button>`;
+    <button role="tab" aria-selected="${b('board')}" data-act="view" data-v="board">${ic('board')}<span>Board</span></button>
+    <button role="tab" aria-selected="${b('month')}" data-act="view" data-v="month">${ic('target')}<span>Month</span>${badge(m)}</button>
+    <button role="tab" aria-selected="${b('journal')}" data-act="view" data-v="journal">${ic('book')}<span>Journal</span></button>
+    <button role="tab" aria-selected="${b('open')}" data-act="view" data-v="open">${ic('list')}<span>Open</span>${badge(n)}</button>`;
 }
 
 function renderFoot() {
@@ -1027,10 +1103,10 @@ function goalItemHTML(t, date) {
     ${t.subs.length ? `<div class="subs"><ul>${t.subs.map((x) => `<li class="sub${x.done ? ' done' : ''}" data-sub="${x.id}"><button class="check" data-act="subtoggle" role="checkbox" aria-checked="${x.done}" aria-label="Done">${ic('check')}</button><span class="text">${esc(x.text)}</span></li>`).join('')}</ul></div>` : ''}
   </li>`;
 }
-function weekHTML() {
+function monthHTML() {
   const today = todayStr();
-  const ws = S.week || weekStart(today); const we = addDays(ws, 6);
-  const isCur = ws === weekStart(today);
+  const ms = S.month || monthStart(today); const me = monthEnd(ms);
+  const isCur = ms === monthStart(today);
   const groups = S.lanes.map((l) => ({ l, items: [] }));
   const by = Object.fromEntries(groups.map((g) => [g.l.id, g]));
   const carried = [];
@@ -1038,9 +1114,9 @@ function weekHTML() {
     for (const [lane, arr] of Object.entries(day.lanes)) {
       const g = by[lane]; if (!g) continue;
       arr.forEach((t, i) => {
-        if (t.cat !== 'week') return;
-        if (date >= ws && date <= we) g.items.push({ t, date, i });
-        else if (isCur && date < ws && !t.done) carried.push({ t, date, i, l: g.l });
+        if (t.cat !== 'month') return;
+        if (date >= ms && date <= me) g.items.push({ t, date, i });
+        else if (isCur && date < ms && !t.done) carried.push({ t, date, i, l: g.l });
       });
     }
   }
@@ -1050,36 +1126,37 @@ function weekHTML() {
   const total = all.length, done = all.filter((x) => x.t.done).length;
   const pct = total ? Math.round((done / total) * 100) : 0;
   let when;
-  if (isCur) { const left = diffDays(we, today) + 1; when = left === 1 ? 'Last day of the week' : `${left} days left`; }
-  else if (ws < today) when = 'Past week';
-  else { const n = diffDays(ws, today); when = n === 1 ? 'Starts tomorrow' : `Starts in ${n} days`; }
+  if (isCur) { const left = diffDays(me, today) + 1; when = left === 1 ? 'Last day of the month' : `${left} days left`; }
+  else if (ms < today) when = 'Past month';
+  else { const n = diffDays(ms, today); when = n === 1 ? 'Starts tomorrow' : `Starts in ${n} days`; }
   if (!S.goalLane || !by[S.goalLane]) S.goalLane = (S.lanes.find((l) => l.major) || S.lanes[0] || {}).id;
   const vis = groups.filter((g) => g.items.length);
-  const wcol = CATS.week.color;
+  const col = CATS.month.color;
+  const yr = parseD(ms).getFullYear() !== new Date().getFullYear() ? ' ' + parseD(ms).getFullYear() : '';
   return `
   <section class="hero">
-    <h1 class="weekday${S.animateHero ? ' enter' : ''}" data-p="${pct}">Weekly goals</h1>
-    <div class="bar"><span style="width:0;background:${wcol}"></span></div>
+    <h1 class="weekday${S.animateHero ? ' enter' : ''}" data-p="${pct}">${monthName(ms)} goals</h1>
+    <div class="bar"><span style="width:0;background:${col}"></span></div>
     <div class="meta">
-      <span class="when">${weekRange(ws)} <span class="chip">${when}</span></span>
+      <span class="when">${monthName(ms)}${yr} <span class="chip">${when}</span></span>
       <span class="mono">${done} / ${total} done · ${pct}%</span>
     </div>
   </section>
   <div class="rail">
-    <button class="btn sq" data-act="wprev" aria-label="Previous week">${ic('left')}</button>
-    <button class="btn today${isCur ? '' : ' solid'}" data-act="wnow" ${isCur ? 'disabled' : ''}>This week</button>
-    <button class="btn sq" data-act="wnext" aria-label="Next week">${ic('right')}</button>
+    <button class="btn sq" data-act="mprev" aria-label="Previous month">${ic('left')}</button>
+    <button class="btn today${isCur ? '' : ' solid'}" data-act="mnow" ${isCur ? 'disabled' : ''}>This month</button>
+    <button class="btn sq" data-act="mnext" aria-label="Next month">${ic('right')}</button>
   </div>
-  <div class="goal-add" style="--lc:${(by[S.goalLane] && by[S.goalLane].l.color) || wcol}">
+  <div class="goal-add" style="--lc:${(by[S.goalLane] && by[S.goalLane].l.color) || col}">
     <span class="dot"></span>
     <select data-goallane aria-label="Lane">${S.lanes.map((l) => `<option value="${l.id}"${l.id === S.goalLane ? ' selected' : ''}>${esc(l.name)}</option>`).join('')}</select>
     <form data-goalform action="#" novalidate>
-      <input type="text" data-key="goal" data-goaladd placeholder="Add a weekly goal" value="${esc(S.drafts.goal || '')}" enterkeyhint="send" autocomplete="off" aria-label="New weekly goal">
+      <input type="text" data-key="goal" data-goaladd placeholder="Add a monthly goal" value="${esc(S.drafts.goal || '')}" enterkeyhint="send" autocomplete="off" aria-label="New monthly goal">
       <button type="submit" class="btn solid goalbtn">Add</button>
     </form>
   </div>
   ${carried.length ? `
-  <section class="lane carried" style="--lc:${wcol}">
+  <section class="lane carried" style="--lc:${col}">
     <header class="lane-h"><span class="dot"></span><h2>Carried over</h2><span class="count">${carried.length}</span></header>
     <ul class="tasks">${carried.map(({ t, date, l }) => goalItemHTML(t, date).replace('<li class="task', `<li style="--lc:${l.color}" class="task`)).join('')}</ul>
   </section>` : ''}
@@ -1091,16 +1168,86 @@ function weekHTML() {
         <ul class="tasks">${g.items.map(({ t, date }) => goalItemHTML(t, date)).join('')}</ul>
       </section>`;
     }).join('')}
-  </div>` : `<p class="week-empty">No goals for this week yet. Add one above, or flag any task on your board as <b>Complete this week</b>.</p>`}`;
+  </div>` : `<p class="week-empty">No goals for ${monthName(ms)} yet. Add one above, or flag any task on your board as <b>Complete this month</b>.</p>`}`;
 }
-function setWeek(ws) { if (S.editing) commitEdit(true); S.week = ws; S.lastP = 0; S.animateHero = true; render(); }
+function setMonth(ms) { if (S.editing) commitEdit(true); S.month = ms; S.lastP = 0; S.animateHero = true; render(); }
 function addGoal(raw) {
   const text = normText(raw); if (!text || !S.goalLane) return;
-  const today = todayStr(); const ws = S.week || weekStart(today); const we = addDays(ws, 6);
-  const date = today >= ws && today <= we ? today : ws;
-  laneArr(date, S.goalLane, true).push({ id: uid(), text, done: false, pri: null, cat: 'week', subs: [] });
+  const today = todayStr(); const ms = S.month || monthStart(today); const me = monthEnd(ms);
+  const date = today >= ms && today <= me ? today : ms;
+  laneArr(date, S.goalLane, true).push({ id: uid(), text, done: false, pri: null, cat: 'month', subs: [] });
   S.drafts.goal = '';
   commit(date);
+}
+
+/* ---------- journal ---------- */
+const JLIST = { anchors: { label: 'Anchors', one: 'anchor', other: 'work', otherLabel: 'To work on' }, work: { label: 'To work on', one: 'item', other: 'anchors', otherLabel: 'Anchors' } };
+function journalHTML() {
+  const J = S.journal; const tab = S.jtab === 'work' ? 'work' : 'anchors'; const list = J[tab]; const L = JLIST[tab];
+  const k = 'jadd:' + tab;
+  return `
+  <section class="hero">
+    <h1 class="weekday${S.animateHero ? ' enter' : ''}">Journal</h1>
+    <div class="meta"><span>${tab === 'anchors' ? 'What you have realised. Rank 1 is read first.' : 'What you are working on in yourself.'}</span></div>
+  </section>
+  <div class="jtop">
+    <div class="seg jseg">
+      <button data-act="jtab" data-v="anchors" aria-pressed="${tab === 'anchors'}">Anchors<span>${J.anchors.length}</span></button>
+      <button data-act="jtab" data-v="work" aria-pressed="${tab === 'work'}">To work on<span>${J.work.length}</span></button>
+    </div>
+    ${tab === 'anchors' && J.anchors.length ? `<button class="btn solid" data-act="jread">Read anchors</button>` : ''}
+  </div>
+  <form class="goal-add jadd" data-jaddform="${tab}" action="#" novalidate>
+    <input type="text" data-key="${k}" data-jadd value="${esc(S.drafts[k] || '')}" placeholder="${tab === 'anchors' ? 'Add an anchor' : 'Add something to work on'}" enterkeyhint="send" autocomplete="off" aria-label="New ${L.one}">
+    <button type="submit" class="btn solid goalbtn">Add</button>
+  </form>
+  ${list.length ? `<ol class="jlist${tab === 'anchors' ? ' ranked' : ''}">${list.map((e, i) => `
+    <li class="jitem${S.openActions === e.id ? ' open' : ''}" data-jid="${e.id}">
+      <button class="jrank" data-act="jrankopen" aria-label="Rank ${i + 1}. Change rank">${i + 1}</button>
+      <div class="jbody" data-act="jtap"><p class="jtext">${esc(e.text)}</p>${e.note ? `<p class="jnote">${esc(e.note)}</p>` : ''}</div>
+      <div class="jacts">
+        <button class="sq" data-act="jup" ${i === 0 ? 'disabled' : ''} aria-label="Move up">${ic('up', 14)}</button>
+        <button class="sq" data-act="jdown" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Move down">${ic('down', 14)}</button>
+        <button data-act="jedit">Edit</button>
+        <button data-act="jmove">Move to ${L.otherLabel}</button>
+        <button data-act="jdel" class="${S.jconfirm === e.id ? 'confirm' : 'danger'}">${S.jconfirm === e.id ? 'Tap again to delete' : 'Delete'}</button>
+      </div>
+    </li>`).join('')}</ol>`
+  : `<p class="week-empty">${tab === 'anchors' ? 'No anchors yet. Add the things you have realised and want to come back to.' : 'Nothing here yet. Add what you want to work on in yourself.'}</p>`}`;
+}
+function jFind(id) {
+  for (const tab of ['anchors', 'work']) { const i = S.journal[tab].findIndex((e) => e.id === id); if (i > -1) return { tab, i, arr: S.journal[tab], e: S.journal[tab][i] }; }
+  return null;
+}
+function jSave() { saveProfile(); render(); }
+function jAdd(tab, raw) {
+  const text = normText(raw); if (!text) return;
+  S.journal[tab === 'work' ? 'work' : 'anchors'].push({ id: uid(), text, note: '' });
+  S.drafts['jadd:' + tab] = '';
+  jSave();
+}
+function jMoveTo(id, idx) {
+  const f = jFind(id); if (!f) return;
+  idx = Math.max(0, Math.min(f.arr.length - 1, idx));
+  if (idx === f.i) return;
+  f.arr.splice(f.i, 1); f.arr.splice(idx, 0, f.e);
+  jSave();
+}
+function jReadHTML() {
+  const A = S.journal.anchors; const sh = S.sheet;
+  if (!A.length) return '<p class="note">No anchors yet.</p>';
+  const i = Math.max(0, Math.min(A.length - 1, sh.i || 0)); const e = A[i];
+  const size = e.text.length > 450 ? 19 : e.text.length > 220 ? 23 : e.text.length > 90 ? 27 : 32;
+  return `
+  <div class="jread">
+    <div class="jread-h"><span class="mono">${i + 1} / ${A.length}</span><button class="mini" data-act="close" aria-label="Close">${ic('x')}</button></div>
+    <p class="jread-text" data-act="jnext" style="font-size:${size}px">${esc(e.text)}</p>
+    ${e.note ? `<p class="jread-note">${esc(e.note)}</p>` : ''}
+    <div class="jread-nav">
+      <button class="btn" data-act="jprev" ${i === 0 ? 'disabled' : ''}>${ic('left')} Back</button>
+      <button class="btn solid" data-act="jnext">${i === A.length - 1 ? 'Done' : 'Next'} ${i === A.length - 1 ? '' : ic('right')}</button>
+    </div>
+  </div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -1137,8 +1284,151 @@ function renderSheet() {
     body = settingsHTML();
   } else if (sh.type === 'signin') {
     body = signinHTML();
+  } else if (sh.type === 'jrank') {
+    const f = jFind(sh.id); if (!f) { S.sheet = null; root.innerHTML = ''; return; }
+    body = `<h3>Rank <button class="mini" data-act="close" aria-label="Close">${ic('x')}</button></h3>
+      <p class="note">${esc(f.e.text.length > 90 ? f.e.text.slice(0, 89) + '…' : f.e.text)}</p>
+      <div class="prigrid rank5">${f.arr.map((_, n) => `<button data-act="jsetrank" data-v="${n + 1}" aria-pressed="${n === f.i}">${n + 1}</button>`).join('')}</div>`;
+  } else if (sh.type === 'jedit') {
+    const f = jFind(sh.id); if (!f) { S.sheet = null; root.innerHTML = ''; return; }
+    body = `<h3>Edit ${JLIST[f.tab].one} <button class="mini" data-act="close" aria-label="Close">${ic('x')}</button></h3>
+      <label class="flbl" for="je-t">Text</label>
+      <textarea id="je-t" class="tin jta" rows="5" data-key="je-t" data-jeditin="text">${esc(sh.text)}</textarea>
+      <label class="flbl" for="je-n">Note (optional)</label>
+      <textarea id="je-n" class="tin jta" rows="2" data-key="je-n" data-jeditin="note">${esc(sh.note)}</textarea>
+      <button class="btn solid wide jsave" data-act="jsave">Save</button>`;
+  } else if (sh.type === 'jread') {
+    body = jReadHTML();
   }
   root.innerHTML = `<div class="scrim" data-act="close"></div><div class="sheet ${cls}" style="${style}" role="dialog" aria-modal="true"><div class="grab"></div>${body}</div>`;
+}
+
+/* ================= notifications ================= */
+const VAPID_PUBLIC = 'BExC9VW0uPg4TSrNsz7H6JLZD04CKRDtYQ4-L5AyPwmsqNlpv_JV6gnQVAhB8McGC9vFgKKXa0uLkd8njJ0Ebqc';
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && window.isSecureContext;
+const urlKey = (s) => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; const r = atob(s); return Uint8Array.from(r, (c) => c.charCodeAt(0)); };
+function pushRefresh() { if (S.sheet && S.sheet.type === 'settings') render(); }
+async function swReady() { return withTimeout(navigator.serviceWorker.ready, 10000); }
+async function checkPush() {
+  const P = S.push;
+  if (!pushSupported()) { P.state = isIOS && !isStandalone() ? 'install' : 'unsupported'; return pushRefresh(); }
+  if (Notification.permission === 'denied') { P.state = 'denied'; return pushRefresh(); }
+  try {
+    const sub = await (await swReady()).pushManager.getSubscription();
+    if (!sub) { P.state = 'off'; P.endpoint = null; }
+    else {
+      P.state = 'on'; P.endpoint = sub.endpoint;
+      if (sb && session) {
+        const { data, error } = await sb.from('push_subs').select('*').eq('endpoint', sub.endpoint).maybeSingle();
+        if (!error && data) { P.morning = data.morning; P.evening = data.evening; if ('night' in data) P.night = data.night; }
+        else if (!error) await savePushSub(sub);
+      }
+    }
+  } catch (e) { P.state = 'error'; }
+  updateBadge(); pushRefresh();
+}
+async function savePushSub(sub) {
+  const j = sub.toJSON();
+  let tz = 'Asia/Kolkata'; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || tz; } catch (e) {}
+  const { error } = await sb.from('push_subs').upsert(
+    { endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, tz, night: S.push.night, morning: S.push.morning, evening: S.push.evening },
+    { onConflict: 'endpoint' });
+  if (error) throw error;
+}
+async function enablePush() {
+  const P = S.push; if (P.busy) return;
+  if (!session) { openSheet({ type: 'signin' }); return; }
+  P.busy = true; pushRefresh();
+  try {
+    const perm = await Notification.requestPermission(); // must be the first thing after the tap on iPhone
+    if (perm !== 'granted') { P.state = perm === 'denied' ? 'denied' : 'off'; return; }
+    const reg = await swReady();
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlKey(VAPID_PUBLIC) });
+    await savePushSub(sub);
+    P.state = 'on'; P.endpoint = sub.endpoint;
+    toast('Notifications on. Send a test to check.');
+  } catch (e) {
+    toast(/push_subs/.test((e && e.message) || '') ? 'Notifications table is missing in Supabase. Run the setup SQL.' : "Couldn't turn on notifications. Try again.");
+  } finally { P.busy = false; updateBadge(); pushRefresh(); }
+}
+async function disablePush() {
+  const P = S.push; if (P.busy) return;
+  P.busy = true; pushRefresh();
+  try {
+    const sub = await (await swReady()).pushManager.getSubscription();
+    if (sub) {
+      if (sb && session) await sb.from('push_subs').delete().eq('endpoint', sub.endpoint);
+      await sub.unsubscribe();
+    }
+    P.state = 'off'; P.endpoint = null; toast('Notifications off on this device');
+  } catch (e) { toast("Couldn't turn off notifications. Try again."); }
+  finally { P.busy = false; pushRefresh(); }
+}
+async function setPushTime(kind, value) {
+  const P = S.push; if (!P.endpoint || !sb || !session) return;
+  const prev = P[kind]; P[kind] = value; pushRefresh();
+  const { error } = await sb.from('push_subs').update({ [kind]: value }).eq('endpoint', P.endpoint);
+  if (error) { P[kind] = prev; pushRefresh(); toast("Couldn't save. Check your connection."); }
+}
+async function sendTestPush(kind) {
+  const P = S.push; if (P.busy || !sb) return;
+  P.busy = true; pushRefresh();
+  try {
+    const { error } = await sb.functions.invoke('notify', { body: { test: true, kind, endpoint: P.endpoint } });
+    if (error) {
+      let msg = '';
+      try { msg = (await error.context.json()).error || ''; } catch (e) {}
+      toast(msg === 'This device is not subscribed' ? 'This device lost its subscription. Turn notifications off and on.' : "Couldn't send. Check the notify function is deployed in Supabase.");
+    } else toast('Test sent. It should arrive in a few seconds.');
+  } catch (e) { toast("Couldn't reach the notify function."); }
+  finally { P.busy = false; pushRefresh(); }
+}
+function openTodayCount() {
+  const ids = new Set(S.lanes.map((l) => l.id)); const day = S.days[todayStr()]; let n = 0;
+  if (day) for (const [lane, arr] of Object.entries(day.lanes)) if (ids.has(lane)) n += arr.filter((t) => !t.done).length;
+  return n;
+}
+let lastBadge = -1;
+function updateBadge() {
+  if (!('setAppBadge' in navigator) || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const n = openTodayCount(); if (n === lastBadge) return; lastBadge = n;
+  (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+}
+function pushSectionHTML() {
+  const P = S.push;
+  const msg = {
+    checking: 'Checking…',
+    install: 'On iPhone, notifications only work in the Home Screen app. Open Tracker from its Home Screen icon and turn them on there.',
+    unsupported: "This browser can't show notifications. Use Safari on Mac, or the Home Screen app on iPhone.",
+    denied: 'Notifications are blocked for Tracker. Allow them in Settings › Notifications › Tracker (iPhone) or System Settings › Notifications (Mac), then reopen the app.',
+    error: "Couldn't check notifications. Close and reopen the app.",
+  }[P.state];
+  if (msg) return `<p class="note">${msg}</p>`;
+  if (!session) return `<p class="note">Notifications are built from your synced tasks, so sign in first.</p><button class="btn solid" data-act="signin">Sign in to sync</button>`;
+  if (P.state === 'off') return `
+    <p class="note">Three nudges a day: plan tomorrow at night, review the plan in the morning, check progress in the evening. Set up per device.</p>
+    <button class="btn solid" data-act="pushon" ${P.busy ? 'disabled' : ''}>${P.busy ? 'Turning on…' : 'Turn on notifications'}</button>`;
+  const row = (kind, label, def, hint) => {
+    const on = !!P[kind];
+    return `<div class="push-row">
+      <span class="push-lbl">${label}<small>${hint}</small></span>
+      <button class="tog" data-act="pushtoggle" data-kind="${kind}" data-def="${def}" aria-pressed="${on}">${on ? 'On' : 'Off'}</button>
+      <input class="tin push-time" type="time" step="900" data-pushtime="${kind}" value="${esc(P[kind] || def)}" ${on ? '' : 'disabled'} aria-label="${label} time">
+    </div>`;
+  };
+  return `
+    ${row('night', 'Night', '23:30', 'Plan tomorrow')}
+    ${row('morning', 'Morning', '09:30', 'Review the plan')}
+    ${row('evening', 'Evening', '19:30', 'How today is going')}
+    <p class="note">Times are in this device's time zone. Each one can land up to 15 minutes after the time you set.</p>
+    <div class="row-btns">
+      <button class="btn" data-act="pushtest" data-kind="night" ${P.busy ? 'disabled' : ''}>Test night</button>
+      <button class="btn" data-act="pushtest" data-kind="morning" ${P.busy ? 'disabled' : ''}>Test morning</button>
+      <button class="btn" data-act="pushtest" data-kind="evening" ${P.busy ? 'disabled' : ''}>Test evening</button>
+      <button class="btn plain" data-act="pushoff" ${P.busy ? 'disabled' : ''}>Turn off here</button>
+    </div>`;
 }
 
 function settingsHTML() {
@@ -1149,6 +1439,10 @@ function settingsHTML() {
   <div class="set-sec">
     <label for="nm">Your name</label>
     <input id="nm" class="tin" data-key="name" data-namein value="${esc(nameVal)}" autocomplete="off">
+  </div>
+  <div class="set-sec">
+    <span class="lbl">Notifications</span>
+    ${pushSectionHTML()}
   </div>
   <div class="set-sec">
     <span class="lbl">Lanes</span>
@@ -1283,7 +1577,7 @@ function commitName() {
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-act]');
   if (!el) {
-    if (S.openActions && !e.target.closest('.task')) { S.openActions = null; render(); }
+    if ((S.openActions || S.jconfirm) && !e.target.closest('.task, .jitem')) { S.openActions = null; S.jconfirm = null; render(); }
     return;
   }
   const act = el.dataset.act;
@@ -1334,17 +1628,45 @@ document.addEventListener('click', (e) => {
     }
     case 'view':
       if (S.editing) commitEdit(true);
-      S.view = el.dataset.v; S.openActions = null; S.lastP = 0; S.animateHero = S.view !== 'open';
-      if (S.view === 'week') S.week = weekStart(todayStr());
+      S.view = el.dataset.v; S.openActions = null; S.jconfirm = null; S.lastP = 0; S.animateHero = S.view !== 'open';
+      if (S.view === 'month') S.month = monthStart(todayStr());
       render(); window.scrollTo(0, 0); break;
-    case 'wprev': setWeek(addDays(S.week || weekStart(todayStr()), -7)); break;
-    case 'wnext': setWeek(addDays(S.week || weekStart(todayStr()), 7)); break;
-    case 'wnow': setWeek(weekStart(todayStr())); break;
+    case 'mprev': setMonth(addMonths(S.month || monthStart(todayStr()), -1)); break;
+    case 'mnext': setMonth(addMonths(S.month || monthStart(todayStr()), 1)); break;
+    case 'mnow': setMonth(monthStart(todayStr())); break;
+    case 'jtab': S.jtab = el.dataset.v === 'work' ? 'work' : 'anchors'; S.openActions = null; S.jconfirm = null; render(); break;
+    case 'jtap': { const jid = el.closest('[data-jid]').dataset.jid; if (COARSE.matches) { S.openActions = S.openActions === jid ? null : jid; S.jconfirm = null; render(); } break; }
+    case 'jrankopen': openSheet({ type: 'jrank', id: el.closest('[data-jid]').dataset.jid }); break;
+    case 'jsetrank': { const id2 = sh && sh.id; S.sheet = null; jMoveTo(id2, Number(el.dataset.v) - 1); render(); break; }
+    case 'jup': case 'jdown': { const f2 = jFind(el.closest('[data-jid]').dataset.jid); if (f2) jMoveTo(f2.e.id, f2.i + (act === 'jup' ? -1 : 1)); break; }
+    case 'jedit': { const f2 = jFind(el.closest('[data-jid]').dataset.jid); if (f2) openSheet({ type: 'jedit', id: f2.e.id, text: f2.e.text, note: f2.e.note }); break; }
+    case 'jsave': {
+      const f2 = sh && jFind(sh.id); if (!f2) { closeSheet(); break; }
+      const t2 = normText(sh.text); if (!t2) { toast("Text can't be empty"); break; }
+      f2.e.text = t2.slice(0, 3000); f2.e.note = normText(sh.note).slice(0, 2000);
+      S.sheet = null; jSave(); toast('Saved'); break;
+    }
+    case 'jmove': {
+      const f2 = jFind(el.closest('[data-jid]').dataset.jid); if (!f2) break;
+      const to = f2.tab === 'anchors' ? 'work' : 'anchors';
+      f2.arr.splice(f2.i, 1); S.journal[to].push(f2.e); S.openActions = null;
+      jSave(); toast('Moved to ' + JLIST[f2.tab].otherLabel); break;
+    }
+    case 'jdel': {
+      const jid = el.closest('[data-jid]').dataset.jid;
+      if (S.jconfirm !== jid) { S.jconfirm = jid; render(); break; }
+      const f2 = jFind(jid); S.jconfirm = null; S.openActions = null;
+      if (f2) { f2.arr.splice(f2.i, 1); jSave(); toast('Deleted'); }
+      break;
+    }
+    case 'jread': openSheet({ type: 'jread', i: 0 }); break;
+    case 'jnext': if (sh && sh.type === 'jread') { if ((sh.i || 0) >= S.journal.anchors.length - 1) closeSheet(); else { sh.i = (sh.i || 0) + 1; render(); } } break;
+    case 'jprev': if (sh && sh.type === 'jread' && sh.i > 0) { sh.i--; render(); } break;
     case 'prev': setDate(addDays(S.date, -1)); break;
     case 'next': setDate(addDays(S.date, 1)); break;
     case 'today': setDate(todayStr()); break;
     case 'goto': S.view = 'board'; setDate(date); window.scrollTo(0, 0); break;
-    case 'settings': openSheet({ type: 'settings' }); break;
+    case 'settings': openSheet({ type: 'settings' }); checkPush(); break;
     case 'close': S.drafts.name = undefined; closeSheet(); break;
     case 'backup': backup(); break;
     case 'restore': $('#restoreFile').click(); break;
@@ -1371,6 +1693,10 @@ document.addEventListener('click', (e) => {
     case 'signin': openSheet({ type: 'signin' }); break;
     case 'signout': signOut(); break;
     case 'syncnow': Sync.pull(); toast('Syncing…'); break;
+    case 'pushon': enablePush(); break;
+    case 'pushoff': disablePush(); break;
+    case 'pushtest': sendTestPush(el.dataset.kind); break;
+    case 'pushtoggle': setPushTime(el.dataset.kind, S.push[el.dataset.kind] ? null : el.dataset.def); break;
     case 'theme':
       S.theme = el.dataset.v === 'auto' ? 'auto' : 'light';
       try { localStorage.setItem(LS + 'theme', S.theme); } catch (err) {}
@@ -1388,13 +1714,15 @@ document.addEventListener('dblclick', (e) => {
 document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.matches('[data-edit]')) { if (S.editing) S.editing.value = t.value; return; }
-  if (t.matches('[data-add],[data-subadd],[data-lanename],[data-namein],[data-siin],[data-goaladd]')) S.drafts[t.dataset.key] = t.value;
+  if (t.matches('[data-add],[data-subadd],[data-lanename],[data-namein],[data-siin],[data-goaladd],[data-jadd]')) S.drafts[t.dataset.key] = t.value;
+  if (t.matches('[data-jeditin]') && S.sheet && S.sheet.type === 'jedit') S.sheet[t.dataset.jeditin] = t.value;
 });
 
 document.addEventListener('change', (e) => {
   const t = e.target;
   if (t.matches('[data-datein]') && DAY_RE.test(t.value)) setDate(t.value);
   if (t.matches('[data-goallane]')) { S.goalLane = t.value; S.pendingFocus = 'goal'; render(); }
+  if (t.matches('[data-pushtime]') && /^\d{2}:\d{2}/.test(t.value)) setPushTime(t.dataset.pushtime, t.value.slice(0, 5));
 });
 
 document.addEventListener('keydown', (e) => {
@@ -1407,14 +1735,18 @@ document.addEventListener('keydown', (e) => {
   }
   if (t.matches && t.matches('[data-lanename],[data-namein]') && enter) { e.preventDefault(); t.blur(); return; }
   if (e.key === 'Escape' && S.sheet) { S.drafts.name = undefined; closeSheet(); return; }
+  if (S.sheet && S.sheet.type === 'jread' && !e.metaKey && !e.ctrlKey) {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); $('[data-act="jnext"].btn') && $('[data-act="jnext"].btn').click(); return; }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); const pb = $('[data-act="jprev"]'); if (pb && !pb.disabled) pb.click(); return; }
+  }
   const typing = t.matches && t.matches('input, textarea, select, [contenteditable]');
   if (!typing && !S.sheet && !e.metaKey && !e.ctrlKey && !e.altKey) {
     if (S.view === 'board') {
       if (e.key === 'ArrowLeft') setDate(addDays(S.date, -1));
       if (e.key === 'ArrowRight') setDate(addDays(S.date, 1));
-    } else if (S.view === 'week') {
-      if (e.key === 'ArrowLeft') setWeek(addDays(S.week, -7));
-      if (e.key === 'ArrowRight') setWeek(addDays(S.week, 7));
+    } else if (S.view === 'month') {
+      if (e.key === 'ArrowLeft') setMonth(addMonths(S.month, -1));
+      if (e.key === 'ArrowRight') setMonth(addMonths(S.month, 1));
     }
   }
 });
@@ -1431,7 +1763,7 @@ document.addEventListener('focusout', (e) => {
 /* swipe between days on the board */
 let sx = null, sy = null, st = 0;
 $('#main').addEventListener('touchstart', (e) => {
-  if (S.view === 'open' || e.touches.length !== 1 || e.target.closest('input, select')) { sx = null; return; }
+  if (S.view === 'open' || S.view === 'journal' || e.touches.length !== 1 || e.target.closest('input, select, textarea')) { sx = null; return; }
   sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
 }, { passive: true });
 $('#main').addEventListener('touchend', (e) => {
@@ -1439,7 +1771,7 @@ $('#main').addEventListener('touchend', (e) => {
   const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
   sx = null;
   if (Math.abs(dx) > 70 && Math.abs(dy) < 45 && Date.now() - st < 700) {
-    if (S.view === 'week') setWeek(addDays(S.week, dx < 0 ? 7 : -7));
+    if (S.view === 'month') setMonth(addMonths(S.month, dx < 0 ? 1 : -1));
     else setDate(addDays(S.date, dx < 0 ? 1 : -1));
   }
 }, { passive: true });
@@ -1455,7 +1787,7 @@ function markBackedUp() { try { localStorage.setItem(LS + 'lastBackup', String(D
 async function backup() {
   const days = {};
   for (const [d, day] of Object.entries(S.days)) if (!isEmptyDay(day)) days[d] = day;
-  const payload = { app: 'Daily Task Tracker', version: 1, exportedAt: new Date().toISOString(), name: S.name, lanes: S.lanes, days };
+  const payload = { app: 'Daily Task Tracker', version: 1, exportedAt: new Date().toISOString(), name: S.name, lanes: S.lanes, journal: S.journal, days };
   const json = JSON.stringify(payload, null, 2);
   const filename = `daily-task-tracker-backup-${todayStr()}.json`;
   const file = new File([json], filename, { type: 'application/json' });
@@ -1490,9 +1822,14 @@ $('#restoreFile').addEventListener('change', (e) => {
     }
     if (Array.isArray(obj.lanes) && obj.lanes.length) S.lanes = normLanes(obj.lanes);
     if (typeof obj.name === 'string' && obj.name.trim()) S.name = obj.name.trim().slice(0, 60);
-    if (!n && !Array.isArray(obj.lanes)) { toast('No saved days found in that file.'); return; }
+    const hasJ = obj.journal && typeof obj.journal === 'object';
+    if (hasJ) S.journal = normJournal(obj.journal);
+    if (!n && !Array.isArray(obj.lanes) && !hasJ) { toast('No saved days found in that file.'); return; }
     saveProfile(); autoOpenSubs(S.date); S.sheet = null; render();
-    toast(`Restored ${n} day${n === 1 ? '' : 's'}`);
+    const parts = [];
+    if (n) parts.push(`${n} day${n === 1 ? '' : 's'}`);
+    if (hasJ) parts.push(`${S.journal.anchors.length} anchors, ${S.journal.work.length} to work on`);
+    toast('Restored ' + (parts.join(' · ') || 'lanes'));
   };
   reader.onerror = () => toast("Couldn't read that file.");
   reader.readAsText(file);
@@ -1500,6 +1837,14 @@ $('#restoreFile').addEventListener('change', (e) => {
 
 document.addEventListener('submit', async (e) => {
   const form = e.target;
+  if (form.matches('[data-jaddform]')) {
+    e.preventDefault();
+    const inp = form.querySelector('input'); const val = inp ? inp.value : '';
+    if (!normText(val)) { if (inp) inp.focus(); return; }
+    if (inp) S.pendingFocus = inp.dataset.key;
+    jAdd(form.dataset.jaddform, val);
+    return;
+  }
   if (form.matches('[data-addform],[data-subform],[data-goalform]')) {
     e.preventDefault();
     const inp = form.querySelector('input');
@@ -1542,6 +1887,24 @@ document.addEventListener('visibilitychange', () => {
 setInterval(() => { if (document.visibilityState === 'visible') Sync.pull(); }, 120000);
 
 /* ================= boot ================= */
+function openFromNotification(view, date) {
+  if (date && DAY_RE.test(date)) { S.sheet = null; S.view = 'board'; setDate(date); window.scrollTo(0, 0); return; }
+  if (view === 'week') view = 'month';
+  if (!['month', 'board', 'journal'].includes(view)) return;
+  if (S.editing) commitEdit(true);
+  S.sheet = null; S.view = view; S.lastP = 0; S.animateHero = true;
+  if (view === 'month') S.month = monthStart(todayStr()); else if (view === 'board') S.date = todayStr();
+  render(); window.scrollTo(0, 0);
+}
+try {
+  const qv = new URLSearchParams(location.search).get('view');
+  if (qv === 'week' || qv === 'month') { S.view = 'month'; S.month = monthStart(todayStr()); }
+  if (qv === 'journal') S.view = 'journal';
+  const qd = new URLSearchParams(location.search).get('date');
+  if (qd && DAY_RE.test(qd)) { S.view = 'board'; S.date = qd; }
+  if (qv || qd) history.replaceState(null, '', location.pathname);
+} catch (e) {}
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && (e.data.view || e.data.date)) openFromNotification(e.data.view, e.data.date); });
 $('#gear').innerHTML = ic('gear');
 loadLocal();
 applyTheme(); applyGlows();

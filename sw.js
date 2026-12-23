@@ -1,5 +1,5 @@
 // Bump VERSION whenever you upload a changed index.html so phones pick it up.
-const VERSION = 'dtt-v4';
+const VERSION = 'dtt-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -42,4 +42,33 @@ self.addEventListener('fetch', (e) => {
       return res;
     }))
   );
+});
+
+// Push notifications (morning digest, evening check-in)
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { body: e.data ? e.data.text() : '' }; }
+  const jobs = [self.registration.showNotification(d.title || 'Tracker', {
+    body: d.body || '',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    tag: d.tag || 'tracker',
+    data: { url: d.url || './' },
+  })];
+  if (typeof d.badge === 'number' && self.navigator && 'setAppBadge' in self.navigator) {
+    jobs.push((d.badge ? self.navigator.setAppBadge(d.badge) : self.navigator.clearAppBadge()).catch(() => {}));
+  }
+  e.waitUntil(Promise.all(jobs));
+});
+
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope);
+  const view = target.searchParams.get('view');
+  const date = target.searchParams.get('date');
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    const win = list.find((c) => c.url.startsWith(self.registration.scope));
+    if (win) { if (view || date) win.postMessage({ view, date }); return win.focus(); }
+    return self.clients.openWindow(target.href);
+  }));
 });
