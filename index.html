@@ -747,7 +747,8 @@ function applyRemoteDay(r) {
 }
 function applyRemoteProfile(p) {
   const ru = Date.parse(p.updated_at) || 0;
-  if (S.profileU && S.profileU >= ru) return false;
+  // keep local only if it has unsent edits or is strictly newer; on a tie the server copy wins
+  if (S.profileDirty || (S.profileU && S.profileU > ru)) return false;
   S.lanes = normLanes(p.lanes);
   if ('journal' in p) S.journal = normJournal(p.journal); else S.noJournalCol = true;
   if (typeof p.name === 'string' && p.name.trim()) S.name = p.name.trim().slice(0, 60);
@@ -1336,7 +1337,7 @@ function renderSheet() {
   root.innerHTML = `<div class="scrim" data-act="close"></div><div class="sheet ${cls}" style="${style}" role="dialog" aria-modal="true"><div class="grab"></div>${body}</div>`;
 }
 
-const APP_VERSION = 9;
+const APP_VERSION = 10;
 /* ================= notifications ================= */
 const VAPID_PUBLIC = 'BExC9VW0uPg4TSrNsz7H6JLZD04CKRDtYQ4-L5AyPwmsqNlpv_JV6gnQVAhB8McGC9vFgKKXa0uLkd8njJ0Ebqc';
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
