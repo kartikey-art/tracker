@@ -248,6 +248,10 @@ form:has(input:not(:placeholder-shown)) .plus { background: var(--lc, var(--ink)
 .oi.done > .row .check { background: var(--lc); border-color: var(--lc); color: #fff; }
 .oi.done > .row .text { text-decoration: line-through; color: var(--ink3); }
 .oi.done .pri { opacity: .45; }
+.pri { cursor: pointer; }
+.oi:not(.top) .pri.orank { background: transparent; color: var(--lc); box-shadow: inset 0 0 0 1.5px var(--lc); }
+.rank-note { margin: -4px 0 12px; }
+.rank-hint { margin: 12px 0 0; font-size: 12px; color: var(--ink3); }
 .all-clear p { color: var(--ink2); font-size: 16px; margin: 12px 0 0; }
 
 /* ---------- footer ---------- */
@@ -514,7 +518,8 @@ function shortLabel(s) {
 }
 
 /* ================= normalisation ================= */
-const normPri = (p) => { p = Number(p); return Number.isInteger(p) && p >= 1 && p <= 9 ? p : null; };
+const normPri = (p) => { p = Number(p); return Number.isInteger(p) && p >= 1 && p <= 99 ? p : null; };
+const normRank = (p) => { p = Number(p); return Number.isInteger(p) && p >= 1 && p <= 9999 ? p : null; };
 const normCat = (c) => (typeof c === 'string' && CATS[c] ? c : null);
 const normText = (t) => (typeof t === 'string' ? t.trim().slice(0, 1000) : '');
 const normId = (id) => (typeof id === 'string' && /^[\w-]{1,40}$/.test(id) ? id : uid());
@@ -526,7 +531,7 @@ function normSub(s) {
 function normTask(t) {
   if (!t || typeof t !== 'object') return null;
   const text = normText(t.text); if (!text) return null;
-  return { id: normId(t.id), text, done: !!t.done, pri: normPri(t.pri), cat: t.cat === 'week' ? 'month' : normCat(t.cat), subs: Array.isArray(t.subs) ? t.subs.map(normSub).filter(Boolean) : [] };
+  return { id: normId(t.id), text, done: !!t.done, pri: normPri(t.pri), orank: normRank(t.orank), cat: t.cat === 'week' ? 'month' : normCat(t.cat), subs: Array.isArray(t.subs) ? t.subs.map(normSub).filter(Boolean) : [] };
 }
 function normJEntry(e) {
   if (!e || typeof e !== 'object') return null;
@@ -818,9 +823,25 @@ function cleanup(date) {
   for (const k of Object.keys(day.lanes)) if (!day.lanes[k].length) delete day.lanes[k];
 }
 function commit(date) { cleanup(date); markDirty(date); render(); }
-const priKey = (t) => (t.pri == null ? 99 : t.pri);
+const priKey = (t) => (t.pri == null ? 999 : t.pri);
 function displayOrder(arr) {
-  return arr.map((t, i) => ({ t, i })).sort((a, b) => priKey(a.t) - priKey(b.t) || a.i - b.i).map((x) => x.t);
+  return arr.map((t, i) => ({ t, i })).sort((a, b) => (a.t.done - b.t.done) || (a.t.done ? a.i - b.i : priKey(a.t) - priKey(b.t) || a.i - b.i)).map((x) => x.t);
+}
+// open items of one lane across all days, in your Open Items order
+const orKey = (t) => (t.orank == null ? 1e6 : t.orank);
+function openOrder(laneId) {
+  const items = [];
+  for (const date of Object.keys(S.days)) {
+    const arr = S.days[date].lanes[laneId]; if (!arr) continue;
+    arr.forEach((t, i) => { if (!t.done) items.push({ t, date, i }); });
+  }
+  return items.sort((a, b) => orKey(a.t) - orKey(b.t) || (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || a.i - b.i);
+}
+// swap two positions (rank k takes this task, the task at k takes its old spot), then number everything 1..n
+function rankSwap(list, from, to) {
+  if (to < 0 || to >= list.length || from === to) return false;
+  [list[from], list[to]] = [list[to], list[from]];
+  return true;
 }
 function autoOpenSubs(date) {
   const day = S.days[date]; if (!day) return;
@@ -999,9 +1020,11 @@ function laneHTML(l, span, major, lone) {
 
 function taskHTML(t, date, arr, i) {
   const ed = S.editing && S.editing.id === t.id && !S.editing.sub ? S.editing : null;
-  const prev = arr[i - 1], next = arr[i + 1];
-  const canUp = prev && priKey(prev) === priKey(t);
-  const canDown = next && priKey(next) === priKey(t);
+  const openN = arr.filter((x) => !x.done).length;
+  const pos = t.done ? -1 : i; // open tasks come first, so the index is the rank
+  const canUp = pos > 0;
+  const canDown = pos > -1 && pos < openN - 1;
+  const rankBtn = pos > -1 && openN > 1 ? `<button class="pri" data-act="rank" aria-label="Rank ${pos + 1} of ${openN}. Change rank">${pos + 1}</button>` : '';
   const open = S.openSubs.has(t.id);
   const sd = t.subs.filter((s) => s.done).length;
   const cat = t.cat ? CATS[t.cat] : null;
@@ -1009,13 +1032,12 @@ function taskHTML(t, date, arr, i) {
   <li class="task${t.done ? ' done' : ''}${S.openActions === t.id ? ' open' : ''}${cat ? ' flagged' : ''}" data-id="${t.id}" data-date="${date}"${cat ? ` style="--cc:${cat.color}"` : ''}>
     <div class="row">
       <button class="check" data-act="toggle" role="checkbox" aria-checked="${t.done}" aria-label="Done">${ic('check')}</button>
-      ${t.pri ? `<button class="pri" data-act="pri" aria-label="Priority ${t.pri}, change">${t.pri}</button>` : ''}
+      ${rankBtn}
       ${ed ? `<input class="edit" data-key="edit:${t.id}" data-edit value="${esc(ed.value)}" enterkeyhint="done" aria-label="Edit task">` : `<span class="text" data-act="tap">${esc(t.text)}</span>`}
       ${t.subs.length ? `<button class="subchip${sd === t.subs.length ? ' all' : ''}" data-act="subs" aria-expanded="${open}" aria-label="Sub-tasks">${ic(open ? 'chevUp' : 'chevDown')}<span>${sd}/${t.subs.length}</span></button>` : ''}
     </div>
     <div class="acts">
       ${t.subs.length ? '' : `<button data-act="subs" aria-label="Add sub-tasks" title="Sub-tasks">${ic(open ? 'chevUp' : 'sub')}</button>`}
-      <button data-act="pri" aria-label="Priority" title="Priority">${ic('hash')}</button>
       <button data-act="flag" aria-label="Category" title="Category">${ic('flag')}</button>
       <button data-act="edit" aria-label="Edit" title="Edit">${ic('pencil')}</button>
       <button data-act="up" ${canUp ? '' : 'disabled'} aria-label="Move up" title="Move up">${ic('up')}</button>
@@ -1051,29 +1073,23 @@ function subsHTML(t) {
 function openHTML() {
   const groups = S.lanes.map((l) => ({ l, items: [] }));
   const by = Object.fromEntries(groups.map((g) => [g.l.id, g]));
-  for (const date of Object.keys(S.days)) {
-    for (const [lane, arr] of Object.entries(S.days[date].lanes)) {
-      const g = by[lane]; if (!g) continue;
-      arr.forEach((t, i) => { if (!t.done) g.items.push({ t, date, i }); });
-    }
-  }
-  for (const g of groups) g.items.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0) || priKey(a.t) - priKey(b.t) || a.i - b.i);
+  for (const g of groups) g.items = openOrder(g.l.id);
   const vis = groups.filter((g) => g.items.length);
   const total = vis.reduce((n, g) => n + g.items.length, 0);
   if (!total) return `<div class="open-head all-clear"><h1>All clear</h1><p>Nothing open — you are all caught up.</p></div>`;
   return `
-  <div class="open-head"><h1>Open items</h1><p>${total} open across ${vis.length} lane${vis.length === 1 ? '' : 's'}, oldest first.</p></div>
+  <div class="open-head"><h1>Open items</h1><p>${total} open across ${vis.length} lane${vis.length === 1 ? '' : 's'}. Tap a number to rank what matters most.</p></div>
   <div class="open-grid">
     ${vis.map((g) => `
       <section class="lane" style="--lc:${g.l.color}" aria-label="${esc(g.l.name)}">
         <header class="lane-h"><span class="dot"></span><h2>${esc(g.l.name)}</h2><span class="count">${g.items.length}</span></header>
-        <ul class="tasks">${g.items.map(({ t, date }) => {
+        <ul class="tasks">${g.items.map(({ t, date }, pos) => {
           const cat = t.cat ? CATS[t.cat] : null;
           const openSubs = t.subs.filter((s) => !s.done);
-          return `<li class="task oi${cat ? ' flagged' : ''}" data-id="${t.id}" data-date="${date}"${cat ? ` style="--cc:${cat.color}"` : ''}>
+          return `<li class="task oi${cat ? ' flagged' : ''}${pos < 3 && g.items.length > 1 ? ' top' : ''}" data-id="${t.id}" data-date="${date}" data-lane="${g.l.id}"${cat ? ` style="--cc:${cat.color}"` : ''}>
             <div class="row">
               <button class="check" data-act="toggle" role="checkbox" aria-checked="false" aria-label="Done">${ic('check')}</button>
-              ${t.pri ? `<span class="pri">${t.pri}</span>` : ''}
+              ${g.items.length > 1 ? `<button class="pri orank" data-act="orank" aria-label="Rank ${pos + 1} of ${g.items.length}. Change rank">${pos + 1}</button>` : ''}
               <span class="text">${esc(t.text)}</span>
             </div>
             <div class="oi-meta">
@@ -1093,7 +1109,6 @@ function goalItemHTML(t, date) {
   return `<li class="task oi${t.done ? ' done' : ''}${cat ? ' flagged' : ''}" data-id="${t.id}" data-date="${date}"${cat ? ` style="--cc:${cat.color}"` : ''}>
     <div class="row">
       <button class="check" data-act="toggle" role="checkbox" aria-checked="${t.done}" aria-label="Done">${ic('check')}</button>
-      ${t.pri ? `<span class="pri">${t.pri}</span>` : ''}
       <span class="text">${esc(t.text)}</span>
     </div>
     <div class="oi-meta">
@@ -1280,6 +1295,24 @@ function renderSheet() {
         return `<button data-act="setcat" data-v="${k}"><i style="background:${c.color};${k === 'none' ? 'border:1.5px solid var(--ink3)' : ''}"></i>${c.label}${on ? `<span class="tick">${ic('check')}</span>` : ''}</button>`;
       }).join('')}</div>`;
     }
+  } else if (sh.type === 'rank') {
+    let list, cur, lane, task;
+    if (sh.scope === 'open') { const o = openOrder(sh.lane); list = o.map((x) => x.t); lane = laneById(sh.lane); }
+    else { const f = find(sh.date, sh.id); if (f) { list = displayOrder(f.arr).filter((t) => !t.done); lane = laneById(f.lane); } }
+    cur = list ? list.findIndex((t) => t.id === sh.id) : -1;
+    if (cur < 0) { S.sheet = null; root.innerHTML = ''; return; }
+    task = list[cur];
+    if (sh.anchor) {
+      cls = 'pop';
+      const w = 280, rows = Math.ceil(list.length / 5);
+      const x = Math.max(12, Math.min(sh.anchor.x - 20, window.innerWidth - w - 12));
+      const y = Math.min(sh.anchor.y + 6, window.innerHeight - (120 + rows * 52));
+      style = `--x:${x}px;--y:${Math.max(12, y)}px;`;
+    }
+    style += `--lc:${lane ? lane.color : 'var(--ink)'}`;
+    body = `<h3>Rank</h3><p class="note rank-note">${esc(task.text.length > 70 ? task.text.slice(0, 69) + '…' : task.text)}</p>
+      <div class="prigrid rank5">${list.map((_, n) => `<button data-act="setrank" data-v="${n + 1}" aria-pressed="${n === cur}">${n + 1}</button>`).join('')}</div>
+      <p class="note rank-hint">Picking a number swaps places with the task there.</p>`;
   } else if (sh.type === 'settings') {
     body = settingsHTML();
   } else if (sh.type === 'signin') {
@@ -1552,13 +1585,25 @@ function addSub(id, raw) {
   S.drafts['sub:' + id] = '';
   commit(S.date);
 }
-function moveTask(date, id, dir) {
-  const f = find(date, id); if (!f) return;
-  const order = displayOrder(f.arr); const pos = order.indexOf(f.task);
-  const other = order[pos + dir]; if (!other || priKey(other) !== priKey(f.task)) return;
-  const j = f.arr.indexOf(other);
-  [f.arr[f.idx], f.arr[j]] = [f.arr[j], f.arr[f.idx]];
+function dayRankTo(date, id, to) {
+  const f = find(date, id); if (!f || f.task.done) return;
+  const list = displayOrder(f.arr).filter((t) => !t.done);
+  if (!rankSwap(list, list.indexOf(f.task), to)) return;
+  list.forEach((t, n) => { t.pri = n + 1; });
   commit(date);
+}
+function moveTask(date, id, dir) {
+  const f = find(date, id); if (!f || f.task.done) return;
+  const list = displayOrder(f.arr).filter((t) => !t.done);
+  dayRankTo(date, id, list.indexOf(f.task) + dir);
+}
+function openRankTo(laneId, id, to) {
+  const list = openOrder(laneId); const from = list.findIndex((x) => x.t.id === id);
+  if (!rankSwap(list, from, to)) return;
+  const touched = new Set();
+  list.forEach((x, n) => { if (x.t.orank !== n + 1) { x.t.orank = n + 1; touched.add(x.date); } });
+  touched.forEach((d) => markDirty(d));
+  render();
 }
 function commitLaneName(id) {
   const k = 'lane:' + id; if (S.drafts[k] == null) return;
@@ -1599,7 +1644,13 @@ document.addEventListener('click', (e) => {
       break;
     case 'up': moveTask(date, id, -1); break;
     case 'down': moveTask(date, id, 1); break;
-    case 'pri': openSheet({ type: 'pri', id, date }, COARSE.matches ? null : el); break;
+    case 'rank': openSheet({ type: 'rank', scope: 'day', id, date }, COARSE.matches ? null : el); break;
+    case 'orank': openSheet({ type: 'rank', scope: 'open', id, date, lane: li.dataset.lane }, COARSE.matches ? null : el); break;
+    case 'setrank': {
+      const to = Number(el.dataset.v) - 1; const s2 = sh; S.sheet = null;
+      if (s2 && s2.scope === 'open') openRankTo(s2.lane, s2.id, to); else if (s2) dayRankTo(s2.date, s2.id, to);
+      render(); break;
+    }
     case 'flag': openSheet({ type: 'cat', id, date }, COARSE.matches ? null : el); break;
     case 'setpri': {
       const g = sh && find(sh.date, sh.id); if (!g) break;
